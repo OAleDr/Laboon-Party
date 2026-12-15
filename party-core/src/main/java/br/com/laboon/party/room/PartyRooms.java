@@ -196,11 +196,25 @@ public final class PartyRooms implements GameObserver, AutoCloseable {
 
     @Override
     public void onRoomFinished(PartyGame game, List<UUID> players) {
-        if (network == null || !plugin.isEnabled()) return;
-        for (UUID id : players) {
+        if (!plugin.isEnabled()) return;
+        for (UUID id : players) {   // entre uma sala e outra ninguém toma dano (sufocar no spawn do servidor, void...)
             Player p = Bukkit.getPlayer(id);
-            if (p != null) lobby.sendToLobby(p);
+            if (p != null) p.setInvulnerable(true);
         }
+        if (network != null) {
+            for (UUID id : players) {
+                Player p = Bukkit.getPlayer(id);
+                if (p != null) lobby.sendToLobby(p);
+            }
+        }
+        // Quem não saiu do servidor (sem lobby disponível, ou fora da rede) não fica solto no mundo do servidor:
+        // entra numa sala nova do Party, como o "jogar novamente".
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            for (UUID id : players) {
+                Player p = Bukkit.getPlayer(id);
+                if (p != null && games.gameOf(id).isEmpty()) join(p, null);
+            }
+        }, network != null ? 100L : 20L);
     }
 
     @Override

@@ -73,6 +73,12 @@ public final class PartySpectators {
             return "party";
         }
 
+        /** Eliminado numa rodada continua na partida (joga as próximas): sem o papel de "jogar novamente". */
+        @Override
+        public boolean offersPlayAgain(Player viewer) {
+            return game.participant(viewer.getUniqueId()).isEmpty();
+        }
+
         @Override
         public void playAgain(Player player, String mapId) {
             game.leave(player.getUniqueId(), false);
