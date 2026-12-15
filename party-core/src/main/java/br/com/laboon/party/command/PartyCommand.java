@@ -55,6 +55,12 @@ public final class PartyCommand implements TabExecutor {
                 p -> services.index().gameOf(p.getUniqueId()).ifPresent(g -> g.leave(p.getUniqueId(), false)));
     }
 
+    private br.com.laboon.party.gui.PartyMenus menus;
+
+    public void menus(br.com.laboon.party.gui.PartyMenus menus) {
+        this.menus = menus;
+    }
+
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         String sub = args.length == 0 ? "ajuda" : args[0].toLowerCase(Locale.ROOT);
@@ -62,8 +68,15 @@ public final class PartyCommand implements TabExecutor {
         switch (sub) {
             case "jogar", "join", "play", "entrar" -> join(sender);
             case "sair", "leave" -> leave(sender);
-            case "stats", "estatisticas" -> stats(sender, rest);
-            case "minigames", "jogos" -> minigames(sender);
+            case "stats", "estatisticas" -> {
+                if (rest.length == 0 && sender instanceof Player p && menus != null && menus.openStats(p)) break;
+                stats(sender, rest);
+            }
+            case "minigames", "jogos" -> {
+                if (sender instanceof Player p && menus != null && menus.openMinigames(p)) break;
+                minigames(sender);
+            }
+            case "nivel", "level" -> level(sender);
             case "arena", "arenas" -> {
                 if (admin(sender, "party.admin.arena")) arena.execute(sender, rest);
             }
@@ -139,6 +152,18 @@ public final class PartyCommand implements TabExecutor {
             }
             g.get().leave(p.getUniqueId(), true);
             messages.get().send(p, "leave.left");
+        });
+    }
+
+    private void level(CommandSender sender) {
+        if (!(sender instanceof Player p)) return;
+        services.stats().bridge().read(p.getUniqueId(), StatsService.MODE, List.of("xp"), s -> {
+            long xp = s == null ? services.stats().xp(p.getUniqueId()) : s.getOrDefault("xp", 0L);
+            int level = br.com.laboon.party.stats.PartyLevel.level(xp);
+            messages.get().send(p, "level.info", "level", String.valueOf(level),
+                    "into", String.valueOf(br.com.laboon.party.stats.PartyLevel.into(xp)),
+                    "cost", level >= br.com.laboon.party.stats.PartyLevel.MAX ? "MAX" : String.valueOf(br.com.laboon.party.stats.PartyLevel.cost(level)),
+                    "bar", br.com.laboon.party.stats.PartyLevel.bar(xp, 20), "xp", String.valueOf(xp));
         });
     }
 
@@ -339,7 +364,7 @@ public final class PartyCommand implements TabExecutor {
     public List<String> onTabComplete(CommandSender sender, Command command, String label, String[] args) {
         List<String> options;
         if (args.length == 1) {
-            options = new ArrayList<>(List.of("jogar", "sair", "stats", "minigames"));
+            options = new ArrayList<>(List.of("jogar", "sair", "stats", "minigames", "nivel"));
             if (sender.hasPermission("party.admin")) options.addAll(List.of("salas", "info", "start", "test", "pular", "parar", "jogo", "diagnostico", "reload"));
             if (sender.hasPermission("party.admin.arena")) options.add("arena");
         } else if (args[0].equalsIgnoreCase("arena") && sender.hasPermission("party.admin.arena")) {

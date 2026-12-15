@@ -39,8 +39,11 @@ public final class GameplayListener implements Listener {
 
     private final Guard guard;
 
-    public GameplayListener(Guard guard) {
+    private final br.com.laboon.party.gui.PartyMenus menus;
+
+    public GameplayListener(Guard guard, br.com.laboon.party.gui.PartyMenus menus) {
         this.guard = guard;
+        this.menus = menus;
     }
 
     // ------------------------------------------------------------------ movimento
@@ -225,9 +228,16 @@ public final class GameplayListener implements Listener {
         Player p = event.getPlayer();
         Optional<PartyGame> game = guard.game(p);
         if (game.isEmpty()) return;
-        if (HubItems.LEAVE.equals(HubItems.of(event.getItem()))) {
+        String hubItem = HubItems.of(event.getItem());
+        if (HubItems.LEAVE.equals(hubItem)) {
             event.setCancelled(true);
             game.get().leave(p.getUniqueId(), true);
+            return;
+        }
+        if (HubItems.MINIGAMES.equals(hubItem) || HubItems.STATS.equals(hubItem)) {
+            event.setCancelled(true);
+            boolean opened = HubItems.MINIGAMES.equals(hubItem) ? menus.openMinigames(p) : menus.openStats(p);
+            if (!opened) p.performCommand(HubItems.MINIGAMES.equals(hubItem) ? "party minigames" : "party stats");
             return;
         }
         // no hub não se usa nada (baús, portas, botões, itens)

@@ -75,7 +75,7 @@ final class ElytraRound implements MinigameRound {
         if (!ctx.isAlive(p.getUniqueId())) return;
         Location to = e.getTo();
         if (course.check(p, to)) {
-            ctx.record(p, "elytra_time", ctx.elapsedMillis());
+            ctx.record(p, "time", ctx.elapsedMillis());
             return;
         }
         int n = course.reached(p);

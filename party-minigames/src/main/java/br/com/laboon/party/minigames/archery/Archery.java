@@ -10,6 +10,7 @@ import org.bukkit.Material;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Tiro ao Alvo: acerte os blocos-alvo do mapa (centro vale mais) e os alvos-bônus que se movem entre os
@@ -27,6 +28,11 @@ public final class Archery implements Minigame {
         return new MinigameInfo("Tiro ao Alvo", "Faça mais pontos acertando os alvos!",
                 List.of("Centro do alvo: 3 pontos. Borda: 1.", "Alvos dourados se movem e valem mais."),
                 Material.BOW, 1, 16, 90, Ranking.SCORE, true);
+    }
+
+    @Override
+    public Map<String, String> markers() {
+        return Map.of("bonus", "pares de pontos (ida e volta) dos alvos dourados móveis");
     }
 
     @Override

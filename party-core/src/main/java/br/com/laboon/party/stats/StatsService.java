@@ -42,8 +42,38 @@ public final class StatsService {
         return o.rewardable() ? config.get().rewards().experience(o.points(), o.placement()) : 0;
     }
 
-    public void record(MatchOutcome o) {
-        if (!o.valid()) return;
+    /** Mudança de nível do Party de uma partida (antes e depois), ou null se não ganhou XP. */
+    public record LevelChange(long xpBefore, long xpAfter, long gained) {
+        public int before() { return PartyLevel.level(xpBefore); }
+        public int after() { return PartyLevel.level(xpAfter); }
+        public boolean leveledUp() { return after() > before(); }
+    }
+
+    private final Map<java.util.UUID, Long> xp = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Carrega o XP do Party do jogador (para nível no placar e no menu). Chamado ao entrar numa sala. */
+    public void load(java.util.UUID player) {
+        if (xp.containsKey(player)) return;
+        bridge.read(player, MODE, java.util.List.of("xp"), s -> {
+            if (s != null) xp.putIfAbsent(player, s.getOrDefault("xp", 0L));
+        });
+    }
+
+    /** XP do Party em memória (0 até carregar). */
+    public long xp(java.util.UUID player) {
+        return xp.getOrDefault(player, 0L);
+    }
+
+    public int level(java.util.UUID player) {
+        return PartyLevel.level(xp(player));
+    }
+
+    public void forget(java.util.UUID player) {
+        xp.remove(player);
+    }
+
+    public LevelChange record(MatchOutcome o) {
+        if (!o.valid()) return null;
         Map<String, Long> add = new HashMap<>(o.add());
         add.merge("matches", 1L, Long::sum);
         if (o.won()) add.merge("wins", 1L, Long::sum);
@@ -54,6 +84,14 @@ public final class StatsService {
         add.merge("round_wins", (long) o.roundWins(), Long::sum);
         add.merge("kills", (long) o.kills(), Long::sum);
         add.merge("deaths", (long) o.eliminations(), Long::sum);
+        long gained = experience(o);
+        LevelChange change = null;
+        if (gained > 0) {
+            add.merge("xp", gained, Long::sum);
+            long before = xp(o.player());
+            xp.put(o.player(), before + gained);
+            change = new LevelChange(before, before + gained, gained);
+        }
         Map<String, Long> max = new HashMap<>(o.max());
         max.merge("best_points", (long) o.points(), Math::max);
         bridge.statistics(o.player(), MODE, add, max, o.min());
@@ -61,10 +99,11 @@ public final class StatsService {
         bridge.mission(o.player(), MissionEventType.PLAY_GAME, 1);
         if (o.won()) bridge.mission(o.player(), MissionEventType.WIN_GAME, 1);
         if (o.kills() > 0) bridge.mission(o.player(), MissionEventType.KILL_PLAYER, o.kills());
-        if (!o.rewardable()) return;
+        if (!o.rewardable()) return change;
         String rewardId = "party:" + o.matchId() + ":" + o.player();
         bridge.coins(o.player(), coins(o), o.won() ? RewardSource.GAME_WIN : RewardSource.GAME_LOSS, rewardId);
         bridge.experience(o.player(), experience(o), o.won() ? ExperienceSource.GAME_WIN : ExperienceSource.GAME_LOSS);
         logger.fine("[Party] " + o.name() + ": " + o.placement() + "º, " + o.points() + " pontos");
+        return change;
     }
 }

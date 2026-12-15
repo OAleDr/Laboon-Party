@@ -7,6 +7,20 @@ items:
     name: "<red>Sair <gray>(clique)"
     lore:
       - "<gray>Volta ao lobby."
+  minigames:
+    name: "<aqua>Minigames <gray>(clique)"
+    lore:
+      - "<gray>Todos os minigames que podem"
+      - "<gray>ser sorteados e os seus números."
+  stats:
+    name: "<gold>Estatísticas <gray>(clique)"
+    lore:
+      - "<gray>Seu nível e seus números no Party."
+
+level:
+  progress: "<aqua>Nível do Party <white><level> <gray>(+<gained> XP) <bar> <gray><into>/<cost>"
+  info: "<aqua>Nível do Party: <white><level> <bar> <gray><into>/<cost> <dark_gray>(XP total <xp>)"
+  up-broadcast: "<aqua><player> <gray>subiu para o <white>nível <level></white> do Party!"
 
 join:
   searching: "<gray>Procurando uma sala do Party..."
@@ -70,6 +84,9 @@ final:
     - "<dark_gray><st>                                        "
 
 titles:
+  level-up:
+    title: "<aqua><bold>NÍVEL <level>!"
+    subtitle: "<gray>Você subiu de nível no Party"
   countdown:
     title: "<yellow><seconds>"
     subtitle: "<gray>A partida vai começar"
@@ -113,6 +130,7 @@ help:
     - "<yellow>/party sair <gray>- sair da sala"
     - "<yellow>/party stats [jogador] <gray>- estatísticas"
     - "<yellow>/party minigames <gray>- minigames e arenas"
+    - "<yellow>/party nivel <gray>- seu nível do Party"
   admin:
     - "<yellow>/party salas <gray>| <yellow>info [sala] <gray>| <yellow>start [sala] <gray>| <yellow>parar [sala] <gray>| <yellow>pular [sala]"
     - "<yellow>/party test [hub] <gray>- partida de teste (começa já, não grava)"

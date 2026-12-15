@@ -154,7 +154,7 @@ final class RedLightRound implements MinigameRound {
         if (!ctx.isAlive(p.getUniqueId())) return;
         Location to = e.getTo();
         if (finish != null && finish.contains(to)) {
-            ctx.record(p, "redlight_time", ctx.elapsedMillis());
+            ctx.record(p, "time", ctx.elapsedMillis());
             ctx.complete(p);
             return;
         }

@@ -227,6 +227,7 @@ public final class PartyGame implements RoundHost {
         services.index().bind(id, this);
         services.snapshots().save(id, p.snapshot());
         p.joinedAtMillis(System.currentTimeMillis());
+        services.stats().load(id);
         toHub(player);
         boards.add(player, services.scoreboard().get().title());
         services.observers().forEach(o -> o.onPlayerJoined(this, id));
@@ -797,11 +798,31 @@ public final class PartyGame implements RoundHost {
                 standings.points(p.id()), p.roundsPlayed(), standings.row(p.id()).map(Standings.Row::wins).orElse(0),
                 p.kills(), p.eliminations(), p.statsAdd(), p.statsMax(), p.records());
         try {
-            services.stats().record(o);
+            br.com.laboon.party.stats.StatsService.LevelChange change = services.stats().record(o);
+            Player pl = Bukkit.getPlayer(p.id());
+            if (change != null && pl != null) {
+                // a mensagem do resultado vem logo antes; o nível entra depois dela
+                Bukkit.getScheduler().runTask(services.plugin(), () -> showLevel(pl, change));
+            }
         } catch (RuntimeException e) {
             services.plugin().getLogger().log(Level.WARNING, "Falha ao registrar estatísticas de " + p.name(), e);
         }
         return o;
+    }
+
+    private void showLevel(Player pl, br.com.laboon.party.stats.StatsService.LevelChange change) {
+        if (!pl.isOnline()) return;
+        int level = change.after();
+        long into = br.com.laboon.party.stats.PartyLevel.into(change.xpAfter());
+        long cost = br.com.laboon.party.stats.PartyLevel.cost(level);
+        messages().send(pl, "level.progress", "level", String.valueOf(level), "gained", String.valueOf(change.gained()),
+                "into", String.valueOf(into), "cost", String.valueOf(cost),
+                "bar", br.com.laboon.party.stats.PartyLevel.bar(change.xpAfter(), 20));
+        if (change.leveledUp()) {
+            messages().title(pl, "titles.level-up", 5, 60, 15, "level", String.valueOf(level));
+            pl.playSound(pl.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.1f);
+            messages().broadcast(online(), "level.up-broadcast", "player", pl.getName(), "level", String.valueOf(level));
+        }
     }
 
     /**
@@ -891,6 +912,7 @@ public final class PartyGame implements RoundHost {
                 "leader", leader,
                 "next", next,
                 "intermission", String.valueOf(Math.max(0, intermissionLeft)),
+                "level", String.valueOf(services.stats().level(p.getUniqueId())),
                 "date", java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yy"))});
     }
 

@@ -69,7 +69,7 @@ final class ParkourRound implements MinigameRound {
         ctx.listen(PlayerMoveEvent.class, e -> {
             Player p = e.getPlayer();
             if (!ctx.isAlive(p.getUniqueId()) || !e.hasChangedBlock()) return;
-            if (course.check(p, e.getTo())) ctx.record(p, "parkour_time", ctx.elapsedMillis());
+            if (course.check(p, e.getTo())) ctx.record(p, "time", ctx.elapsedMillis());
         });
         ctx.listen(PlayerInteractEvent.class, e -> {
             if (e.getHand() != EquipmentSlot.HAND || e.getItem() == null || e.getItem().getType() != Material.RED_DYE) return;

@@ -18,6 +18,7 @@ import br.com.laboon.party.config.PartyConfig;
 import br.com.laboon.party.game.BukkitGameScheduler;
 import br.com.laboon.party.game.GameObserver;
 import br.com.laboon.party.game.HubItems;
+import br.com.laboon.party.gui.PartyMenus;
 import br.com.laboon.party.game.PartyGameManager;
 import br.com.laboon.party.game.PartyServices;
 import br.com.laboon.party.game.PartySpectators;
@@ -142,15 +143,18 @@ public class PartyPlugin extends JavaPlugin {
         observers.add(rooms);
         observers.add(isolation);
 
+        PartyMenus menus = new PartyMenus(services);
+        installMenus(menus);
         Guard guard = new Guard(services);
         List<Listener> listeners = List.of(
                 new ConnectionListener(this, guard, rooms, lobby, messages::get, () -> joinOnConnect),
-                new GameplayListener(guard), isolation);
+                new GameplayListener(guard, menus), menus, isolation);
         for (Listener l : listeners) getServer().getPluginManager().registerEvents(l, this);
 
         PluginCommand command = getCommand("party");
         if (command == null) throw new IllegalStateException("Comando /party ausente no plugin.yml");
         PartyCommand executor = new PartyCommand(services, rooms, games, this::reloadAll);
+        executor.menus(menus);
         command.setExecutor(executor);
         command.setTabCompleter(executor);
 
@@ -164,6 +168,18 @@ public class PartyPlugin extends JavaPlugin {
                 rooms.rooms().getServer(), () -> RoomCatalog.Info.load(getConfig().getConfigurationSection("catalog"), CATALOG_DEFAULTS),
                 this::catalogSnapshot, () -> network != null && joinOnConnect);
         catalog.start();
+    }
+
+    /** Menus no layout do lobby (sem o Laboon completo, os comandos respondem no chat). */
+    private void installMenus(PartyMenus menus) {
+        try {
+            var gui = getServer().getServicesManager().load(br.com.laboon.bukkit.api.gui.custom.menu.GuiService.class);
+            var textures = getServer().getServicesManager().load(br.com.laboon.bukkit.api.resourcepack.TextureResourceManager.class);
+            boolean ok = menus.install(this, gui, textures);
+            getLogger().info("[Menus] " + (ok ? "minigames e estatísticas no layout do lobby." : "indisponíveis; usando o chat."));
+        } catch (RuntimeException | LinkageError e) {
+            getLogger().warning("[Menus] layout do lobby indisponível: " + e);
+        }
     }
 
     /** O Party como os lobbies o veem (thread principal; só dados em memória). */

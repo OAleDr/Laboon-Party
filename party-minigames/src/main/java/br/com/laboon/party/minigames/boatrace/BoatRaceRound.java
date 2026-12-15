@@ -109,7 +109,7 @@ final class BoatRaceRound implements MinigameRound {
             Entity vehicle = p.getVehicle();
             if (vehicle != boat) boat.addPassenger(p);
             if (course.check(p, boat.getLocation())) {
-                ctx.record(p, "boatrace_time", ctx.elapsedMillis());
+                ctx.record(p, "time", ctx.elapsedMillis());
                 boat.eject();
                 boat.remove();
                 boats.remove(p.getUniqueId());

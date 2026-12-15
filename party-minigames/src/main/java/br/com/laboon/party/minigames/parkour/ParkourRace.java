@@ -10,6 +10,7 @@ import org.bukkit.Material;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Corrida de Parkour: checkpoints em ordem (marcadores {@code checkpoint}) até a região {@code chegada}. Caiu = volta
@@ -27,6 +28,16 @@ public final class ParkourRace implements Minigame {
         return new MinigameInfo("Corrida de Parkour", "Chegue primeiro ao fim do percurso!",
                 List.of("Passe pelos checkpoints em ordem.", "Caiu? Volta para o último checkpoint."),
                 Material.LEATHER_BOOTS, 1, 16, 180, Ranking.RACE, true);
+    }
+
+    @Override
+    public Map<String, String> markers() {
+        return Map.of("checkpoint", "checkpoints do percurso, em ordem");
+    }
+
+    @Override
+    public Map<String, String> regions() {
+        return Map.of("chegada", "área final do percurso");
     }
 
     @Override

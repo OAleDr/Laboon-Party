@@ -10,6 +10,7 @@ import org.bukkit.Material;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Dança das Cadeiras: ande enquanto a música toca; quando ela para, aparecem cadeiras (uma a menos que o número
@@ -27,6 +28,11 @@ public final class MusicalChairs implements Minigame {
         return new MinigameInfo("Dança das Cadeiras", "Sente quando a música parar!",
                 List.of("A música para e as cadeiras aparecem.", "Encoste ou clique numa cadeira para sentar."),
                 Material.OAK_STAIRS, 2, 16, 240, Ranking.SURVIVAL, false);
+    }
+
+    @Override
+    public Map<String, String> markers() {
+        return Map.of("cadeira", "onde as cadeiras podem aparecer (16 ou mais)");
     }
 
     @Override

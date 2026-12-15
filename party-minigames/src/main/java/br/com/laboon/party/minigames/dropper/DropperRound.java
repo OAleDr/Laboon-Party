@@ -81,7 +81,7 @@ final class DropperRound implements MinigameRound {
         if (n < finishes.size() && finishes.get(n).contains(to)) {
             ctx.stat(p, "levels", 1);
             if (n + 1 >= finishes.size() || n >= levels.size()) {
-                ctx.record(p, "dropper_time", ctx.elapsedMillis());
+                ctx.record(p, "time", ctx.elapsedMillis());
                 ctx.complete(p);
                 return;
             }

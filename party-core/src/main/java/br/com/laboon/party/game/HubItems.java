@@ -11,10 +11,12 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 
-/** Itens do hub (espera e intervalos): por enquanto, a cama de sair. Marcados por PDC. */
+/** Itens do hub (espera e intervalos): minigames, estatísticas e a cama de sair. Marcados por PDC. */
 public final class HubItems {
 
     public static final String LEAVE = "leave";
+    public static final String MINIGAMES = "minigames";
+    public static final String STATS = "stats";
     private static NamespacedKey key;
 
     private HubItems() {
@@ -26,14 +28,20 @@ public final class HubItems {
 
     public static void give(Player p, Messages messages) {
         if (key == null) return;
-        ItemStack bed = new ItemStack(Material.RED_BED);
-        ItemMeta meta = bed.getItemMeta();
-        meta.displayName(Text.item(messages.raw("items.leave.name")));
-        meta.lore(Text.items(messages.list("items.leave.lore")));
+        p.getInventory().setItem(0, item(Material.CAKE, "items.minigames", MINIGAMES, messages));
+        p.getInventory().setItem(1, item(Material.SUNFLOWER, "items.stats", STATS, messages));
+        p.getInventory().setItem(8, item(Material.RED_BED, "items.leave", LEAVE, messages));
+    }
+
+    private static ItemStack item(Material material, String path, String id, Messages messages) {
+        ItemStack stack = new ItemStack(material);
+        ItemMeta meta = stack.getItemMeta();
+        meta.displayName(Text.item(messages.raw(path + ".name")));
+        meta.lore(Text.items(messages.list(path + ".lore")));
         meta.addItemFlags(ItemFlag.values());
-        meta.getPersistentDataContainer().set(key, PersistentDataType.STRING, LEAVE);
-        bed.setItemMeta(meta);
-        p.getInventory().setItem(8, bed);
+        meta.getPersistentDataContainer().set(key, PersistentDataType.STRING, id);
+        stack.setItemMeta(meta);
+        return stack;
     }
 
     /** Qual item do hub é este (ou null). */

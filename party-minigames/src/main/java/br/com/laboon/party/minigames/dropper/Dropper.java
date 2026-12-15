@@ -10,6 +10,7 @@ import org.bukkit.Material;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Dropper: caia pelo poço desviando dos obstáculos até a água (região {@code chegada}). Bateu em algo = volta ao
@@ -28,6 +29,16 @@ public final class Dropper implements Minigame {
         return new MinigameInfo("Dropper", "Caia até a água sem bater em nada!",
                 List.of("Desvie dos obstáculos na queda.", "Bateu? Volta para o começo do nível."),
                 Material.WATER_BUCKET, 1, 16, 150, Ranking.RACE, true);
+    }
+
+    @Override
+    public Map<String, String> markers() {
+        return Map.of("nivel", "começo do nível 2, 3... (em ordem; opcional)");
+    }
+
+    @Override
+    public Map<String, String> regions() {
+        return Map.of("chegada", "água no fundo de cada nível (uma por nível, em ordem)");
     }
 
     @Override

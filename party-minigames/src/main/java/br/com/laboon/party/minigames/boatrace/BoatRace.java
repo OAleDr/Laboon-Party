@@ -10,6 +10,7 @@ import org.bukkit.Material;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /** Corrida de Barcos no gelo: checkpoints {@code checkpoint} em ordem e região {@code chegada}. */
 public final class BoatRace implements Minigame {
@@ -24,6 +25,16 @@ public final class BoatRace implements Minigame {
         return new MinigameInfo("Corrida de Barcos", "Chegue primeiro de barco!",
                 List.of("Passe pelos checkpoints em ordem.", "Gelo azul = muito mais rápido."),
                 Material.OAK_BOAT, 1, 16, 180, Ranking.RACE, true);
+    }
+
+    @Override
+    public Map<String, String> markers() {
+        return Map.of("checkpoint", "checkpoints da pista, em ordem");
+    }
+
+    @Override
+    public Map<String, String> regions() {
+        return Map.of("chegada", "linha de chegada");
     }
 
     @Override
