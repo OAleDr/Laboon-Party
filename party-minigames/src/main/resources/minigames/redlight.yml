@@ -1,0 +1,28 @@
+# Batatinha Frita 1, 2, 3 — corra no verde, pare no vermelho.
+enabled: true
+weight: 10
+name: "Batatinha Frita 1, 2, 3"
+objective: "Corra no verde, pare no vermelho!"
+description:
+  - "Se mexeu no vermelho, volta para o começo."
+  - "Chegue primeiro na linha final."
+players:
+  min: 1
+  max: 16
+time-limit: 150
+
+settings:
+  # true = quem se mexe no vermelho é eliminado (em vez de voltar ao começo)
+  eliminate: false
+  tolerance: 0.15
+  green-min: 2
+  green-max: 5
+  red-min: 2
+  red-max: 4
+  reaction-ms: 450
+
+messages:
+  caught-out: "<red>Você se mexeu no vermelho!"
+  caught:
+    title: "<red><bold>MEXEU!"
+    subtitle: "<gray>De volta para o começo."

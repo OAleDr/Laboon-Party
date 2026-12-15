@@ -1,0 +1,21 @@
+# Corrida de Parkour — checkpoints em ordem até a chegada.
+enabled: true
+weight: 10
+name: "Corrida de Parkour"
+objective: "Chegue primeiro ao fim do percurso!"
+description:
+  - "Passe pelos checkpoints em ordem."
+  - "Caiu? Volta para o último checkpoint."
+players:
+  min: 1
+  max: 16
+time-limit: 180
+
+settings:
+  checkpoint-radius: 1.6
+  # cargas de vento para atalhos (1.21); 0 = nenhuma
+  wind-charges: 2
+
+messages:
+  start: "<gray>Corra! Checkpoints: <white><checkpoints>"
+  checkpoint: "<gold>Checkpoint <white><n></white>/<white><total>"

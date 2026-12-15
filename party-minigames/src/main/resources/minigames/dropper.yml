@@ -1,0 +1,25 @@
+# Dropper — caia pelo poço até a água sem bater em nada. Bateu = volta ao começo do nível.
+enabled: true
+weight: 10
+name: "Dropper"
+objective: "Caia até a água sem bater em nada!"
+description:
+  - "Desvie dos obstáculos na queda."
+  - "Bateu? Volta para o começo do nível."
+players:
+  min: 1
+  max: 16
+time-limit: 150
+
+settings:
+  night-vision: true
+  # 0 = tentativas ilimitadas
+  fail-limit: 0
+
+messages:
+  start: "<gray>Caia até a água! Níveis: <white><levels>"
+  fail: "<red>Bateu! <gray>Tentativas: <white><fails>"
+  out-of-tries: "<red>Acabaram suas tentativas."
+  level:
+    title: "<green><bold>NÍVEL <level>/<levels>"
+    subtitle: "<gray>Continue caindo!"

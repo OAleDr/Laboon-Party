@@ -1,6 +1,13 @@
 package br.com.laboon.party.minigames;
 
 import br.com.laboon.party.api.MinigameRegistry;
+import br.com.laboon.party.minigames.archery.Archery;
+import br.com.laboon.party.minigames.boatrace.BoatRace;
+import br.com.laboon.party.minigames.chairs.MusicalChairs;
+import br.com.laboon.party.minigames.dropper.Dropper;
+import br.com.laboon.party.minigames.elytra.ElytraRace;
+import br.com.laboon.party.minigames.parkour.ParkourRace;
+import br.com.laboon.party.minigames.redlight.RedLight;
 import br.com.laboon.party.minigames.barbarian.Barbarian;
 import br.com.laboon.party.minigames.maca.DueloMacas;
 import br.com.laboon.party.minigames.mlg.Mlg;
@@ -25,5 +32,12 @@ public final class Minigames {
         registry.register(new DueloMacas());
         registry.register(new TntRun());
         registry.register(new Spleef());
+        registry.register(new Dropper());
+        registry.register(new ParkourRace());
+        registry.register(new Archery());
+        registry.register(new MusicalChairs());
+        registry.register(new RedLight());
+        registry.register(new BoatRace());
+        registry.register(new ElytraRace());
     }
 }

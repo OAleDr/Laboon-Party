@@ -1,0 +1,26 @@
+# Dança das Cadeiras — a música para, aparecem cadeiras (uma a menos que os jogadores).
+enabled: true
+weight: 10
+name: "Dança das Cadeiras"
+objective: "Sente quando a música parar!"
+description:
+  - "A música para e as cadeiras aparecem."
+  - "Encoste ou clique numa cadeira para sentar."
+players:
+  min: 2
+  max: 16
+time-limit: 240
+
+settings:
+  music-min: 6
+  music-max: 13
+  sit-seconds: 6
+  chair-block: OAK_STAIRS
+
+messages:
+  start: "<gray>Ande enquanto a música toca. Quando parar, <white>sente</white>!"
+  music: "<light_purple>♪ <gray>A música está tocando... <light_purple>♪"
+  no-chair: "<red>Você ficou sem cadeira!"
+  stop:
+    title: "<red><bold>SENTE!"
+    subtitle: "<gray><chairs> cadeira(s)"

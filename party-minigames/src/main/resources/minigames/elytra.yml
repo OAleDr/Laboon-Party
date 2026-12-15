@@ -1,0 +1,21 @@
+# Corrida de Élitros (novo) — voe pelos anéis; cada anel devolve um foguete.
+enabled: true
+weight: 8
+name: "Corrida de Élitros"
+objective: "Voe pelos anéis até a chegada!"
+description:
+  - "Pule da plataforma e abra os élitros (Espaço no ar)."
+  - "Cada anel devolve um foguete."
+players:
+  min: 1
+  max: 16
+time-limit: 150
+
+settings:
+  ring-radius: 4
+  fireworks: 3
+  max-fireworks: 5
+
+messages:
+  start: "<gray>Pule e voe pelos anéis dourados! Anéis: <white><rings>"
+  checkpoint: "<gold>Anel <white><n></white>/<white><total>"

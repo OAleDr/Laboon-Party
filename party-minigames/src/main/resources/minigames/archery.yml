@@ -1,0 +1,22 @@
+# Tiro ao Alvo — blocos-alvo (centro vale mais) e alvos dourados que se movem.
+enabled: true
+weight: 10
+name: "Tiro ao Alvo"
+objective: "Faça mais pontos acertando os alvos!"
+description:
+  - "Centro do alvo: 3 pontos. Borda: 1."
+  - "Alvos dourados se movem e valem mais."
+players:
+  min: 1
+  max: 16
+time-limit: 90
+
+settings:
+  bonus-points: 5
+  # tiros de longe (blocos) valem +1
+  long-shot: 25
+  bonus-speed: 3
+
+messages:
+  start: "<gray>Acerte os alvos! Centro = <white>3</white>, dourado = <gold>bônus</gold>."
+  hit: "<green>+<points> <gray>| Pontos: <white><score>"
