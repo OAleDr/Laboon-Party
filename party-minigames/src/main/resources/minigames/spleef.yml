@@ -1,0 +1,21 @@
+# Spleef — quebre a neve embaixo dos adversários. Bolas de neve também quebram blocos.
+enabled: true
+weight: 10
+name: "Spleef"
+objective: "Quebre o chão dos adversários!"
+description:
+  - "Pá: quebra a neve na hora."
+  - "Bolas de neve quebram o bloco que acertam."
+players:
+  min: 2
+  max: 16
+time-limit: 180
+
+settings:
+  blocks: [SNOW_BLOCK]
+  snowballs: 1
+  liquid-eliminates: true
+  grace-seconds: 3
+
+messages:
+  start: "<gray>Quebre a neve embaixo dos adversários!"

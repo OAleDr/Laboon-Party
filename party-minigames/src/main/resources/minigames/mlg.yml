@@ -1,0 +1,34 @@
+# MLG — a cada salto você recebe um item de salvamento diferente; use-o antes de bater no chão.
+enabled: true
+weight: 10
+name: "MLG"
+objective: "Salve-se da queda!"
+description:
+  - "Pule e use o item na hora certa."
+  - "Cada salto muda o item de salvamento."
+players:
+  min: 1
+  max: 16
+time-limit: 150
+
+settings:
+  # quantos saltos; cada um é mais alto que o anterior
+  jumps: 4
+  height-step: 4
+  # segundos para cair antes de contar como falha
+  jump-timeout: 10
+  # itens sorteados (1.21: carga de vento e neve fofa também salvam)
+  items: [WATER_BUCKET, SLIME_BLOCK, COBWEB, POWDER_SNOW_BUCKET, WIND_CHARGE]
+
+messages:
+  jump:
+    title: "<gold><bold>SALTO <jump>/<jumps>"
+    subtitle: "<gray>Salve-se com: <yellow><item>"
+    countdown: "<yellow>O chão abre em <white><seconds>s"
+    result: "<gray>Salto <white><jump></white>: <green><saved></green>/<white><total></white> se salvaram."
+  saved:
+    title: "<green><bold>SALVOU!"
+    subtitle: "<gray>Pontos: <white><score>"
+  failed:
+    title: "<red><bold>ERROU!"
+    subtitle: "<gray>Fique para o próximo salto."

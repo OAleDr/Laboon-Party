@@ -1,0 +1,23 @@
+# Snowball War — bolas de neve empurram forte; quem cair está fora.
+enabled: true
+weight: 10
+name: "Snowball War"
+objective: "Derrube todos com bolas de neve!"
+description:
+  - "Cada bola de neve empurra forte."
+  - "A munição recarrega sozinha."
+players:
+  min: 2
+  max: 16
+time-limit: 150
+
+settings:
+  ammo: 16
+  max-ammo: 24
+  # +1 bola a cada N segundos
+  regen-seconds: 2
+  knockback: 1.15
+  lift: 0.42
+
+messages:
+  start: "<gray>Acerte bolas de neve para derrubar os adversários!"

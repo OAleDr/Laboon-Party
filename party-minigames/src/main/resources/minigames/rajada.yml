@@ -1,0 +1,24 @@
+# Rajada (novo, 1.21) — cargas de vento arremessam; a plataforma encolhe de fora para dentro.
+enabled: true
+weight: 10
+name: "Rajada"
+objective: "Arremesse todos com cargas de vento!"
+description:
+  - "Cargas de vento jogam longe (e você também pode pular com elas)."
+  - "A plataforma encolhe com o tempo."
+players:
+  min: 2
+  max: 16
+time-limit: 150
+
+settings:
+  charges: 6
+  max-charges: 8
+  regen-seconds: 3
+  # segundos entre cada anel removido e quando começa a encolher
+  shrink-every: 12
+  shrink-start: 25
+
+messages:
+  start: "<gray>Use as cargas de vento para arremessar os adversários!"
+  shrink-warning: "<red><bold>A borda vai cair!"

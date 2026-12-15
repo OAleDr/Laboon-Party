@@ -1,0 +1,21 @@
+# TNT Run — o chão some depois de pisado; várias camadas. Pulo duplo limitado.
+enabled: true
+weight: 10
+name: "TNT Run"
+objective: "Não pare de correr!"
+description:
+  - "O chão some depois que você pisa."
+  - "Espaço duas vezes no ar: pulo duplo."
+players:
+  min: 2
+  max: 16
+time-limit: 180
+
+settings:
+  floor: [SAND, RED_SAND, GRAVEL]
+  delay-ticks: 8
+  grace-seconds: 2
+  double-jumps: 3
+
+messages:
+  start: "<gray>Corra! O chão some atrás de você."

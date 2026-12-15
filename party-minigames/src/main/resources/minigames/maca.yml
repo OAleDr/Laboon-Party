@@ -1,0 +1,24 @@
+# Duelo de Maças (novo, 1.21) — maça com Explosão de Vento e cargas de vento. Sem dano de queda.
+enabled: true
+weight: 8
+name: "Duelo de Maças"
+objective: "Esmague todos com a maça!"
+description:
+  - "Use a carga de vento para pular alto."
+  - "Caia em cima de alguém com a maça!"
+players:
+  min: 2
+  max: 16
+time-limit: 150
+
+settings:
+  charges: 4
+  max-charges: 6
+  regen-seconds: 4
+  # o dano da maça cresce muito com a altura: multiplicador e teto por golpe
+  mace-multiplier: 0.6
+  max-hit: 14
+  wind-burst: 1
+
+messages:
+  start: "<gray>Pule com a carga de vento e caia com a maça em cima dos outros!"

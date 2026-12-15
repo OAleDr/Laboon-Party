@@ -1,0 +1,26 @@
+# Barbarian — combate com machado, Fúria e Investida. O último de pé vence.
+enabled: true
+weight: 10
+name: "Barbarian"
+objective: "Seja o último bárbaro de pé!"
+description:
+  - "Machado na mão: botão direito ativa a Fúria."
+  - "Pena: Investida para cima dos inimigos."
+players:
+  min: 2
+  max: 16
+time-limit: 180
+
+settings:
+  damage-multiplier: 1.0
+  rage-seconds: 6
+  rage-cooldown: 22
+  leap-cooldown: 9
+  leap-power: 1.35
+  leap-radius: 3.5
+  golden-apples: 1
+
+messages:
+  start: "<gray>Machado: <white>botão direito</white> = Fúria. Pena: <white>Investida</white>."
+  cooldown: "<red>Aguarde <white><seconds>s"
+  cooldowns: "<gold>Fúria: <white><rage></white>  <gray>|  <aqua>Investida: <white><leap>"
