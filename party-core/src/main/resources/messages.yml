@@ -1,0 +1,120 @@
+prefix: "<dark_gray>[<aqua>Party<dark_gray>] "
+
+no-permission: "<red>Sem permissão."
+
+items:
+  leave:
+    name: "<red>Sair <gray>(clique)"
+    lore:
+      - "<gray>Volta ao lobby."
+
+join:
+  searching: "<gray>Procurando uma sala do Party..."
+  joined: "<aqua><player> <gray>entrou <dark_gray>(<white><players>/<max><dark_gray>)"
+  left: "<aqua><player> <gray>saiu <dark_gray>(<white><players>/<max><dark_gray>)"
+  already: "<red>Você já está numa sala. Use /party sair."
+  no-room: "<red>Nenhuma sala disponível agora. Tente de novo em instantes."
+
+leave:
+  left: "<gray>Você saiu da partida."
+  not-in-game: "<red>Você não está numa sala do Party."
+
+lobby:
+  connecting: "<gray>Voltando ao lobby <white><server><gray>..."
+
+countdown:
+  # segundos em que a contagem aparece no chat
+  announce: ["30", "20", "15", "10", "5", "4", "3", "2", "1"]
+  tick: "<gray>A partida começa em <yellow><seconds>s<gray>."
+  cancelled: "<red>Jogadores insuficientes (mínimo <min>); contagem cancelada."
+
+match:
+  started: "<green>A partida começou! <gray><rounds> rodadas de minigames sorteados."
+  not-enough: "<red>Jogadores insuficientes para continuar: a partida termina com a pontuação atual."
+  cancelled: "<red>Partida cancelada (nenhuma rodada concluída)."
+
+test:
+  not-recorded: "<yellow>Partida de teste: nada é gravado (estatísticas e recompensas)."
+
+rejoin:
+  disconnected: "<gray><player> caiu; tem <yellow><seconds>s<gray> para voltar."
+  back: "<green><player> voltou à partida."
+  timeout: "<gray><player> não voltou a tempo."
+
+round:
+  drawn: "<gold>Rodada <round>/<rounds>: <aqua><bold><minigame></bold> <gray>- <objective> <dark_gray>(<arena>)"
+  none-available: "<red>Nenhum minigame disponível para esta quantidade de jogadores."
+  load-failed: "<red>Falha ao carregar a arena de <minigame>; sorteando outro minigame..."
+  eliminated: "<red>» <white><player> <gray>foi eliminado. <dark_gray>(<alive> vivo(s))"
+  eliminated-by: "<red>» <white><player> <gray>foi eliminado por <white><killer><gray>. <dark_gray>(<alive> vivo(s))"
+  completed: "<green>» <white><player> <gray>concluiu em <yellow><time> <dark_gray>(<position>º)"
+  time-left: "<yellow><seconds>s restantes"
+  result:
+    - "<dark_gray><st>                                        "
+    - "<gold><bold>Resultado: <aqua><minigame> <dark_gray>(<round>/<rounds>)"
+    - "<white>Vencedor: <yellow><winner>"
+    - "<top>"
+    - "<gray>Você: <white><placement>º <gray>(+<gold><points><gray> pts) <dark_gray>· <gray>total <gold><total><gray> pts, <yellow><position>º"
+    - "<dark_gray><st>                                        "
+  # linha do top 5 da rodada
+  result-line: " <yellow><placement>º <white><player> <gray>+<points>"
+
+final:
+  header:
+    - "<dark_gray><st>                                        "
+    - "<gold><bold>FIM DA PARTIDA! <yellow>Vencedor: <white><winner>"
+  line: " <yellow><placement>º <white><player> <gray>- <gold><points> pts <dark_gray>(<wins> rodada(s) vencida(s))"
+  you:
+    - "<gray>Sua colocação: <white><placement>º <gray>com <gold><points> pts"
+    - "<gray>Recompensa: <gold>+<coins> coins <gray>e <aqua>+<xp> XP"
+    - "<dark_gray><st>                                        "
+
+titles:
+  countdown:
+    title: "<yellow><seconds>"
+    subtitle: "<gray>A partida vai começar"
+  round-drawn:
+    title: "<aqua><bold><minigame>"
+    subtitle: "<gray><objective>"
+  round-countdown:
+    title: "<yellow><seconds>"
+    subtitle: "<gray><objective>"
+  round-go:
+    title: "<green><bold>VAI!"
+    subtitle: "<aqua><minigame>"
+  round-won:
+    title: "<gold><bold>1º LUGAR!"
+    subtitle: "<gray>+<points> pontos em <minigame>"
+  round-result:
+    title: "<yellow><placement>º lugar"
+    subtitle: "<gray>+<points> pontos em <minigame>"
+  victory:
+    title: "<gold><bold>VITÓRIA!"
+    subtitle: "<gray>Você venceu o Party!"
+  final:
+    title: "<yellow><placement>º lugar"
+    subtitle: "<gray>Vencedor: <white><winner>"
+
+scoreboard:
+  final: "Final"
+
+stats:
+  lines:
+    - "<gold><bold>Party <gray>- <white><player>"
+    - "<gray>Partidas: <white><matches> <gray>Vitórias: <green><wins> <gray>(<win_rate>) <gray>Derrotas: <red><losses>"
+    - "<gray>Pódios: <yellow><podiums> <gray>Pontos: <gold><points> <gray>Melhor partida: <gold><best_points>"
+    - "<gray>Rodadas: <white><rounds> <gray>Rodadas vencidas: <green><round_wins>"
+    - "<gray>Abates: <white><kills> <gray>Eliminações: <white><deaths>"
+
+help:
+  player:
+    - "<gold><bold>Party"
+    - "<yellow>/party jogar <gray>- entrar numa sala"
+    - "<yellow>/party sair <gray>- sair da sala"
+    - "<yellow>/party stats [jogador] <gray>- estatísticas"
+    - "<yellow>/party minigames <gray>- minigames e arenas"
+  admin:
+    - "<yellow>/party salas <gray>| <yellow>info [sala] <gray>| <yellow>start [sala] <gray>| <yellow>parar [sala] <gray>| <yellow>pular [sala]"
+    - "<yellow>/party test [hub] <gray>- partida de teste (começa já, não grava)"
+    - "<yellow>/party jogo ligar|desligar <minigame> <gray>| <yellow>diagnostico <gray>| <yellow>reload"
+    - "<yellow>/party arena ajuda <gray>- editor de arenas"

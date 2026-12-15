@@ -1,0 +1,85 @@
+# Laboon Party — configuração principal. Depois de editar: /party reload (vale para as próximas salas).
+
+display-name: "Party"
+
+rooms:
+  # nome do servidor nas salas da rede ("" = o do Laboon)
+  server-name: ""
+  # quem entra no servidor vai direto para uma sala
+  join-on-connect: true
+  # onde ficam os mapas: auto | slime | folder
+  storage: auto
+  # sem Redis/proxy (teste local): salas abertas por quem entra
+  standalone: false
+  idle-timeout-seconds: 60
+  # salas abertas esperando jogadores
+  warm-rooms: 1
+  capacity:
+    max-rooms: 0              # 0 = pela memória
+    max-memory-usage: 0.8
+    reserved-memory-mb: 512
+    memory-per-room-mb: 200
+  world:
+    difficulty: peaceful
+
+match:
+  min-players: 4
+  max-players: 16
+  # contagem com o mínimo de jogadores; com a sala cheia cai para full-countdown
+  countdown: 30
+  full-countdown: 10
+  # rodadas (minigames) por partida
+  rounds: 5
+  # contagem antes de cada rodada (jogadores parados)
+  round-countdown: 5
+  # segundos mostrando o resultado da rodada antes da próxima
+  intermission: 8
+  # segundos no pódio antes de voltar ao lobby
+  ending: 12
+  # abaixo disso (por saídas) a partida termina com a pontuação atual
+  min-players-to-continue: 2
+  # prazo para voltar depois de cair (0 = sair na hora)
+  rejoin-seconds: 60
+  # minigames recentes que o sorteio evita (entre partidas deste servidor)
+  avoid-recent: 3
+  # avisos de tempo restante na rodada
+  time-warnings: [30, 10, 5, 3, 2, 1]
+
+scoring:
+  # pontos por colocação em cada rodada (1º, 2º, ...)
+  placements: [10, 7, 5, 4, 3, 2]
+  # quem jogou a rodada e ficou fora da tabela
+  participation: 1
+  # desempate da classificação final, em ordem: ROUND_WINS, BEST_PLACEMENTS, LAST_ROUND
+  tiebreakers: [ROUND_WINS, BEST_PLACEMENTS, LAST_ROUND]
+
+rewards:
+  coins:
+    participation: 10
+    per-point: 2
+    # bônus do 1º, 2º e 3º
+    placement: [100, 60, 30]
+  experience:
+    participation: 20
+    per-point: 3
+    placement: [120, 70, 40]
+
+# partidas pequenas ou curtas demais não gravam nada (evita farm)
+anti-farm:
+  min-players: 3
+  min-rounds: 2
+
+lobby:
+  # auto = lobby com menos jogadores
+  server: auto
+
+# como o Party aparece no menu de jogos dos lobbies
+catalog:
+  enabled: true
+  name: "Party"
+  color: "<aqua>"
+  icon: CAKE
+  description:
+    - "Minigames sorteados em sequência:"
+    - "pontue em cada rodada e suba ao pódio!"
+  ranking-game: party

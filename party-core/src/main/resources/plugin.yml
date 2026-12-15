@@ -1,0 +1,31 @@
+name: LaboonParty
+version: '${version}'
+main: br.com.laboon.party.PartyPlugin
+api-version: '1.21'
+description: Laboon Party — sequência de minigames sorteados com pontuação acumulada, sobre o Laboon-Game e os mapas de sala do Laboon
+author: Laboon
+depend: [Laboon]
+folia-supported: false
+
+commands:
+  party:
+    description: Party (entrar, sair, estatísticas e administração)
+    usage: /party ajuda
+    aliases: [lparty, festa]
+
+permissions:
+  party.play:
+    description: Entrar em partidas
+    default: true
+  party.stats.others:
+    description: Ver estatísticas de outros jogadores
+    default: op
+  party.admin:
+    description: Administração (salas, iniciar/parar, pular rodada, partida de teste, minigames, diagnóstico, reload)
+    default: op
+    children:
+      party.admin.arena: true
+      party.stats.others: true
+  party.admin.arena:
+    description: Editor de arenas
+    default: op

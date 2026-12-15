@@ -1,0 +1,27 @@
+# Sumo — derrube todos da plataforma (sem dano, só empurrões).
+enabled: true
+# chance relativa no sorteio (0 = nunca sorteia)
+weight: 10
+name: "Sumo"
+objective: "Derrube todos da plataforma!"
+description:
+  - "Empurre os adversários para fora."
+  - "Quem cair está eliminado."
+players:
+  min: 2
+  max: 16
+# segundos; se o tempo acabar, quem ainda está em pé divide o 1º lugar
+time-limit: 120
+
+settings:
+  knockback-stick: false
+  knockback-level: 1
+  liquid-eliminates: true
+  # segundos restantes em que todos ganham velocidade (0 = desligado)
+  sudden-death-at: 30
+
+messages:
+  start: "<gray>Empurre os adversários para fora da plataforma!"
+  sudden-death:
+    title: "<red><bold>MORTE SÚBITA"
+    subtitle: "<gray>Todos mais rápidos!"
