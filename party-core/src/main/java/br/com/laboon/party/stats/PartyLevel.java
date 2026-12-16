@@ -39,9 +39,14 @@ public final class PartyLevel {
 
     /** Barra de progresso em texto ({@code size} traços). */
     public static String bar(long xp, int size) {
+        int full = filled(xp, size);
+        return "<aqua>" + "|".repeat(full) + "<dark_gray>" + "|".repeat(Math.max(0, size - full));
+    }
+
+    /** Quantos dos {@code size} traços da barra estão cheios (mensagens usam {@code <bar_full>} e {@code <bar_empty>}). */
+    public static int filled(long xp, int size) {
         int level = level(xp);
         double f = level >= MAX ? 1 : (double) into(xp) / cost(level);
-        int full = (int) Math.round(f * size);
-        return "<aqua>" + "|".repeat(full) + "<dark_gray>" + "|".repeat(Math.max(0, size - full));
+        return (int) Math.max(0, Math.min(size, Math.round(f * size)));
     }
 }

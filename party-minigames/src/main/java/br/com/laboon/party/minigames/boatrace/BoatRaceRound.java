@@ -70,7 +70,6 @@ final class BoatRaceRound implements MinigameRound {
         ctx.listen(VehicleEntityCollisionEvent.class, e -> {
             if (!collisions && boats.containsValue(e.getVehicle())) {
                 e.setCancelled(true);
-                e.setCollisionCancelled(true);
             }
         });
         ctx.listen(PlayerInteractEvent.class, e -> {

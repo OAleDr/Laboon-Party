@@ -66,7 +66,7 @@ public final class Course {
             ctx.complete(p);
             return true;
         }
-        if (n < checkpoints.size()) {
+        if (n < checkpoints.size() && checkpoints.get(n).getWorld().equals(at.getWorld())) {
             // desempate fino: quanto mais perto do próximo checkpoint, melhor
             double dist = checkpoints.get(n).distance(at);
             ctx.setProgress(p, n + 1.0 / (1.0 + dist));

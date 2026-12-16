@@ -169,7 +169,8 @@ final class ChairsRound implements MinigameRound {
         for (Player p : ctx.alive()) {
             if (seated.containsKey(p.getUniqueId())) continue;
             for (Chair c : chairs) {
-                if (c.taken == null && c.display.getLocation().distanceSquared(p.getLocation()) < 0.9) {
+                Location at = p.getLocation();
+                if (c.taken == null && at.getWorld().equals(c.display.getWorld()) && c.display.getLocation().distanceSquared(at) < 0.9) {
                     sit(p, c);
                     break;
                 }
@@ -194,6 +195,12 @@ final class ChairsRound implements MinigameRound {
         List<Player> out = new ArrayList<>();
         for (Player p : ctx.alive()) if (!seated.containsKey(p.getUniqueId())) out.add(p);
         clearChairs();
+        if (!out.isEmpty() && out.size() == ctx.alive().size()) {
+            // ninguém sentou: eliminar todos deixaria o vencedor por ordem da lista; a música volta
+            for (Player p : out) ctx.send(p, "nobody-sat", Map.of());
+            ctx.later(50, this::startMusic);
+            return;
+        }
         for (Player p : out) {
             ctx.send(p, "no-chair", Map.of());
             ctx.eliminate(p, null);

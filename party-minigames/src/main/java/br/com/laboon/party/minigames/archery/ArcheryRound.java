@@ -108,6 +108,7 @@ final class ArcheryRound implements MinigameRound {
 
     private void onHit(ProjectileHitEvent e) {
         if (!(e.getEntity() instanceof AbstractArrow arrow) || !(arrow.getShooter() instanceof Player p) || !ctx.isAlive(p.getUniqueId())) return;
+        if (!p.getWorld().equals(arrow.getWorld())) return;
         double distance = p.getLocation().distance(arrow.getLocation());
         int bonus = distance >= longShot ? 1 : 0;
         if (e.getHitEntity() instanceof ArmorStand stand && movers.stream().anyMatch(m -> m.stand.equals(stand))) {

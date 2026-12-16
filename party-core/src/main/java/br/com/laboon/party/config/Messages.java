@@ -34,8 +34,18 @@ public final class Messages {
         return prefix;
     }
 
+    /**
+     * Texto da chave; sem a chave no arquivo usa o padrão do jar (os {@code defaults} do yaml) e, sem padrão, a própria
+     * chave. Não passar o padrão em {@code getString(key, def)}: ele substituiria o do jar.
+     */
     public String raw(String key) {
-        return yaml.getString(key, key);
+        String text = yaml.getString(key);
+        return text == null ? key : text;
+    }
+
+    private String rawOrEmpty(String key) {
+        String text = yaml.getString(key);
+        return text == null ? "" : text;
     }
 
     public List<String> list(String key) {
@@ -65,8 +75,8 @@ public final class Messages {
 
     /** Título {@code <key>.title} / {@code <key>.subtitle}. */
     public void title(Audience to, String key, int fadeIn, int stay, int fadeOut, String... placeholders) {
-        Title t = Title.title(Text.parse(yaml.getString(key + ".title", ""), placeholders),
-                Text.parse(yaml.getString(key + ".subtitle", ""), placeholders),
+        Title t = Title.title(Text.parse(rawOrEmpty(key + ".title"), placeholders),
+                Text.parse(rawOrEmpty(key + ".subtitle"), placeholders),
                 Title.Times.times(Duration.ofMillis(fadeIn * 50L), Duration.ofMillis(stay * 50L), Duration.ofMillis(fadeOut * 50L)));
         to.showTitle(t);
     }

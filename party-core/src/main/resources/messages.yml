@@ -18,8 +18,8 @@ items:
       - "<gray>Seu nível e seus números no Party."
 
 level:
-  progress: "<aqua>Nível do Party <white><level> <gray>(+<gained> XP) <bar> <gray><into>/<cost>"
-  info: "<aqua>Nível do Party: <white><level> <bar> <gray><into>/<cost> <dark_gray>(XP total <xp>)"
+  progress: "<aqua>Nível do Party <white><level> <gray>(+<gained> XP) <aqua><bar_full><dark_gray><bar_empty> <gray><into>/<cost>"
+  info: "<aqua>Nível do Party: <white><level> <aqua><bar_full><dark_gray><bar_empty> <gray><into>/<cost> <dark_gray>(XP total <xp>)"
   up-broadcast: "<aqua><player> <gray>subiu para o <white>nível <level></white> do Party!"
 
 join:
@@ -71,7 +71,7 @@ round:
     - "<gray>Você: <white><placement>º <gray>(+<gold><points><gray> pts) <dark_gray>· <gray>total <gold><total><gray> pts, <yellow><position>º"
     - "<dark_gray><st>                                        "
   # linha do top 5 da rodada
-  result-line: " <yellow><placement>º <white><player> <gray>+<points>"
+  result-line: " <yellow><placement>º <white><player> <gray>+<points><dark_gray><detail>"
 
 final:
   header:
@@ -135,4 +135,5 @@ help:
     - "<yellow>/party salas <gray>| <yellow>info [sala] <gray>| <yellow>start [sala] <gray>| <yellow>parar [sala] <gray>| <yellow>pular [sala]"
     - "<yellow>/party test [hub] <gray>- partida de teste (começa já, não grava)"
     - "<yellow>/party jogo ligar|desligar <minigame> <gray>| <yellow>diagnostico <gray>| <yellow>reload"
+    - "<yellow>/party proximo <minigame> [sala] <gray>força o minigame da próxima rodada"
     - "<yellow>/party arena ajuda <gray>- editor de arenas"

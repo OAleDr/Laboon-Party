@@ -88,6 +88,8 @@ public final class PartyGame implements RoundHost {
     private BukkitTask boardTask;
     private int intermissionLeft;
     private boolean testMatch;
+    /** Minigame forçado na próxima rodada (/party proximo); null = sorteio. */
+    private String forcedNext;
     private boolean disposed;
     private int startPlayers;
     private long startedAtMillis;
@@ -210,6 +212,7 @@ public final class PartyGame implements RoundHost {
 
     public JoinOutcome join(Player player) {
         if (disposed || !phase.lobby()) return JoinOutcome.NOT_JOINABLE;
+        if (player.isDead()) player.spigot().respawn(); // morto não teleporta: renasce antes de ir ao hub
         UUID id = player.getUniqueId();
         if (participants.containsKey(id) || services.index().inGame(id)) return JoinOutcome.ALREADY_IN_GAME;
         PartyParticipant p = new PartyParticipant(player, PlayerSnapshot.capture(player));
@@ -239,6 +242,7 @@ public final class PartyGame implements RoundHost {
 
     /** Corpo limpo no hub, com os itens do hub (espera, intervalos e resultado final). */
     private void toHub(Player player) {
+        if (player.isDead()) player.spigot().respawn(); // morto ignora teleporte (e o reset deixaria a vida cheia)
         PartySpectators.leave(player);
         PlayerSnapshot.reset(player);
         player.setGameMode(GameMode.ADVENTURE);
@@ -474,6 +478,11 @@ public final class PartyGame implements RoundHost {
             options.put(m.id(), new Choice(m, s, arenas.get(random.nextInt(arenas.size()))));
             candidates.add(new MinigameSelector.Candidate(m.id(), s.weight()));
         }
+        if (forcedNext != null) {
+            Choice forced = options.get(forcedNext);
+            forcedNext = null;
+            if (forced != null) return Optional.of(forced);
+        }
         return services.selector().pick(candidates, played, random).map(options::get);
     }
 
@@ -651,7 +660,8 @@ public final class PartyGame implements RoundHost {
         for (RoundResult.Entry e : result.entries()) {
             if (e.left() || top.size() >= 5) continue;
             top.add(Text.parse(messages().raw("round.result-line"), "placement", String.valueOf(e.placement()),
-                    "player", e.name(), "points", String.valueOf(e.points())));
+                    "player", e.name(), "points", String.valueOf(e.points()),
+                    "detail", e.score() > 0 ? " · " + e.score() + " no jogo" : ""));
         }
         for (Player p : online()) {
             RoundResult.Entry mine = result.entries().stream().filter(e -> e.player().equals(p.getUniqueId())).findFirst().orElse(null);
@@ -817,7 +827,9 @@ public final class PartyGame implements RoundHost {
         long cost = br.com.laboon.party.stats.PartyLevel.cost(level);
         messages().send(pl, "level.progress", "level", String.valueOf(level), "gained", String.valueOf(change.gained()),
                 "into", String.valueOf(into), "cost", String.valueOf(cost),
-                "bar", br.com.laboon.party.stats.PartyLevel.bar(change.xpAfter(), 20));
+                "bar", "|".repeat(20), // messages.yml antigo (antes de bar_full/bar_empty)
+                "bar_full", "|".repeat(br.com.laboon.party.stats.PartyLevel.filled(change.xpAfter(), 20)),
+                "bar_empty", "|".repeat(20 - br.com.laboon.party.stats.PartyLevel.filled(change.xpAfter(), 20)));
         if (change.leveledUp()) {
             messages().title(pl, "titles.level-up", 5, 60, 15, "level", String.valueOf(level));
             pl.playSound(pl.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.1f);
@@ -874,6 +886,11 @@ public final class PartyGame implements RoundHost {
     }
 
     /** Termina a rodada atual agora (admin). */
+    /** Força o minigame da próxima rodada (admin). */
+    public void forceNext(String minigameId) { this.forcedNext = minigameId; }
+
+    public String forcedNext() { return forcedNext; }
+
     public boolean skipRound() {
         if (current == null || current.ended()) return false;
         current.end();

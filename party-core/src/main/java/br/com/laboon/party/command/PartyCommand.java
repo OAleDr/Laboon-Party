@@ -109,6 +109,9 @@ public final class PartyCommand implements TabExecutor {
                     send(sender, "<yellow>Sala " + g.roomId() + " encerrada.");
                 }, () -> send(sender, "<red>Sala não encontrada."));
             }
+            case "proximo", "next" -> {
+                if (admin(sender, "party.admin")) forceNext(sender, rest);
+            }
             case "jogo", "minigame" -> {
                 if (admin(sender, "party.admin")) toggle(sender, rest);
             }
@@ -163,7 +166,9 @@ public final class PartyCommand implements TabExecutor {
             messages.get().send(p, "level.info", "level", String.valueOf(level),
                     "into", String.valueOf(br.com.laboon.party.stats.PartyLevel.into(xp)),
                     "cost", level >= br.com.laboon.party.stats.PartyLevel.MAX ? "MAX" : String.valueOf(br.com.laboon.party.stats.PartyLevel.cost(level)),
-                    "bar", br.com.laboon.party.stats.PartyLevel.bar(xp, 20), "xp", String.valueOf(xp));
+                    "bar", "|".repeat(20), // messages.yml antigo (antes de bar_full/bar_empty)
+                    "bar_full", "|".repeat(br.com.laboon.party.stats.PartyLevel.filled(xp, 20)),
+                    "bar_empty", "|".repeat(20 - br.com.laboon.party.stats.PartyLevel.filled(xp, 20)), "xp", String.valueOf(xp));
         });
     }
 
@@ -287,6 +292,27 @@ public final class PartyCommand implements TabExecutor {
                 + "<gray>. Com menos jogadores que o mínimo, não grava estatísticas. Pule rodadas com <yellow>/party pular");
     }
 
+    private void forceNext(CommandSender sender, String[] args) {
+        if (args.length < 1) {
+            send(sender, "<red>Uso: /party proximo <minigame> [sala]");
+            return;
+        }
+        Optional<Minigame> m = services.minigames().find(args[0].toLowerCase(Locale.ROOT));
+        if (m.isEmpty()) {
+            send(sender, "<red>Minigame desconhecido: " + args[0]);
+            return;
+        }
+        if (services.arenas().playable(m.get().id()).isEmpty()) {
+            send(sender, "<red>" + m.get().id() + " não tem arena publicada.");
+            return;
+        }
+        String[] room = args.length > 1 ? new String[]{args[1]} : new String[0];
+        target(sender, room).ifPresentOrElse(g -> {
+            g.forceNext(m.get().id());
+            send(sender, "<green>Próxima rodada: <white>" + m.get().id());
+        }, () -> send(sender, "<red>Sala não encontrada."));
+    }
+
     private void toggle(CommandSender sender, String[] args) {
         if (args.length < 2) {
             send(sender, "<red>Uso: /party jogo <ligar|desligar> <minigame>");
@@ -365,12 +391,14 @@ public final class PartyCommand implements TabExecutor {
         List<String> options;
         if (args.length == 1) {
             options = new ArrayList<>(List.of("jogar", "sair", "stats", "minigames", "nivel"));
-            if (sender.hasPermission("party.admin")) options.addAll(List.of("salas", "info", "start", "test", "pular", "parar", "jogo", "diagnostico", "reload"));
+            if (sender.hasPermission("party.admin")) options.addAll(List.of("salas", "info", "start", "test", "pular", "proximo", "parar", "jogo", "diagnostico", "reload"));
             if (sender.hasPermission("party.admin.arena")) options.add("arena");
         } else if (args[0].equalsIgnoreCase("arena") && sender.hasPermission("party.admin.arena")) {
             options = arena.complete(Arrays.copyOfRange(args, 1, args.length));
         } else if (args[0].equalsIgnoreCase("jogo") && sender.hasPermission("party.admin")) {
             options = args.length == 2 ? List.of("ligar", "desligar") : services.minigames().all().stream().map(Minigame::id).toList();
+        } else if (args[0].equalsIgnoreCase("proximo") && args.length == 2 && sender.hasPermission("party.admin")) {
+            options = services.minigames().enabled().stream().map(Minigame::id).toList();
         } else if ((args[0].equalsIgnoreCase("test") || args[0].equalsIgnoreCase("teste")) && args.length == 2) {
             options = services.arenas().playable(PartyArena.HUB).stream().map(PartyArena::id).toList();
         } else if (List.of("info", "start", "pular", "parar", "stop").contains(args[0].toLowerCase(Locale.ROOT)) && args.length == 2) {

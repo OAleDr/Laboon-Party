@@ -21,6 +21,7 @@ messages:
   start: "<gray>Ande enquanto a música toca. Quando parar, <white>sente</white>!"
   music: "<light_purple>♪ <gray>A música está tocando... <light_purple>♪"
   no-chair: "<red>Você ficou sem cadeira!"
+  nobody-sat: "<yellow>Ninguém sentou! A música volta a tocar."
   stop:
     title: "<red><bold>SENTE!"
     subtitle: "<gray><chairs> cadeira(s)"

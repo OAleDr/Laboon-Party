@@ -10,6 +10,10 @@ resourcepack/gui/party/ctab_25_gem.png
 resourcepack/gui/party/ctab_25_gem_on.png
 resourcepack/gui/party/ctab_25_leaf.png
 resourcepack/gui/party/ctab_25_leaf_on.png
+resourcepack/gui/party/ctab_25_skull.png
+resourcepack/gui/party/ctab_25_skull_on.png
+resourcepack/gui/party/ctab_25_smile.png
+resourcepack/gui/party/ctab_25_smile_on.png
 resourcepack/gui/party/ctab_30_all.png
 resourcepack/gui/party/ctab_30_all_on.png
 resourcepack/gui/party/ctab_30_brick.png
@@ -22,6 +26,10 @@ resourcepack/gui/party/ctab_30_gem.png
 resourcepack/gui/party/ctab_30_gem_on.png
 resourcepack/gui/party/ctab_30_leaf.png
 resourcepack/gui/party/ctab_30_leaf_on.png
+resourcepack/gui/party/ctab_30_skull.png
+resourcepack/gui/party/ctab_30_skull_on.png
+resourcepack/gui/party/ctab_30_smile.png
+resourcepack/gui/party/ctab_30_smile_on.png
 resourcepack/gui/party/ctab_38_all.png
 resourcepack/gui/party/ctab_38_all_on.png
 resourcepack/gui/party/ctab_38_brick.png
@@ -34,6 +42,10 @@ resourcepack/gui/party/ctab_38_gem.png
 resourcepack/gui/party/ctab_38_gem_on.png
 resourcepack/gui/party/ctab_38_leaf.png
 resourcepack/gui/party/ctab_38_leaf_on.png
+resourcepack/gui/party/ctab_38_skull.png
+resourcepack/gui/party/ctab_38_skull_on.png
+resourcepack/gui/party/ctab_38_smile.png
+resourcepack/gui/party/ctab_38_smile_on.png
 resourcepack/gui/party/ctab_52_all.png
 resourcepack/gui/party/ctab_52_all_on.png
 resourcepack/gui/party/ctab_52_brick.png
@@ -46,6 +58,10 @@ resourcepack/gui/party/ctab_52_gem.png
 resourcepack/gui/party/ctab_52_gem_on.png
 resourcepack/gui/party/ctab_52_leaf.png
 resourcepack/gui/party/ctab_52_leaf_on.png
+resourcepack/gui/party/ctab_52_skull.png
+resourcepack/gui/party/ctab_52_skull_on.png
+resourcepack/gui/party/ctab_52_smile.png
+resourcepack/gui/party/ctab_52_smile_on.png
 resourcepack/gui/party/ctab_79_all.png
 resourcepack/gui/party/ctab_79_all_on.png
 resourcepack/gui/party/ctab_79_brick.png

@@ -93,6 +93,14 @@ public class PartyPlugin extends JavaPlugin {
             return;
         }
         br.com.laboon.bukkit.world.NaturalMobBlocker.install(this);
+        // texturas dos menus: vão para a pasta que o Laboon junta no resource pack (antes de ele exportar o pack)
+        try {
+            var pack = new br.com.laboon.party.util.ResourcePackBootstrap(this::getResource, getDataFolder().toPath(), getLogger())
+                    .copyDefaults();
+            if (pack.total() > 0) getLogger().info("[ResourcePack] " + pack.total() + " arquivo(s) dos menus copiado(s).");
+        } catch (RuntimeException e) {
+            getLogger().log(Level.WARNING, "[ResourcePack] falha ao copiar as texturas dos menus", e);
+        }
         try {
             start();
             started = true;
