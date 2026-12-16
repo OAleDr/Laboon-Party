@@ -29,7 +29,8 @@ public final class PartyScoreboards {
         remove(p.getUniqueId());
         try {
             LaboonScoreboard board = new LaboonScoreboard(p, "");
-            board.setTitle(Text.parse(title));
+            // imagem do Party (glifo da fonte padrão do pack do Laboon) no título, como nos outros minigames
+            board.setTitle(br.com.laboon.bukkit.display.ModeLogo.PARTY.component());
             board.show();
             boards.put(p.getUniqueId(), board);
         } catch (RuntimeException | LinkageError e) {
